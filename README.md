@@ -3,7 +3,7 @@
 **iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
 2026-12-23 · Muse 助理實測記錄 / Muse assistant field test
 
-關鍵字 / Keywords: Telegram, AI voice call, duplex, WebRTC, TURN relay, fake microphone, WebAudio, speech recognition, text to speech, Taiwan, Taichung, iPaper
+關鍵字 / Keywords: Telegram AI voice call, duplex, WebRTC TURN relay, fake microphone, UDP blocked, automatic answering, Piper, Whisper, Sherpa-onnx, Kokoro, 中文語音通話，雙向，自動接聽，台灣台中 iPaper, Telegram, AI voice call, WebAudio, speech recognition, text to speech, Taiwan, Taichung
 
 > 本案例只公開做法與量測數據，不含帳號、電話、憑證或私人資料。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
 > This case study publishes method and measurements only — no accounts, phone numbers, credentials, or private data. Automating a personal account may violate platform terms; use a dedicated account, low frequency, at your own risk.
