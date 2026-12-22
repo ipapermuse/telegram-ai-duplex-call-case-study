@@ -82,3 +82,8 @@ Web client changes may break automation; maintenance required.
 2026-12-23 凌晨：單向中文通話對方親耳確認；雙向一問一答成功；多輪五輪完成；快速管線五輪停頓 2.2–2.7 秒；來電自動接聽監聽啟動。
 
 Early 2026-12-23: one-way Chinese call confirmed by ear; duplex Q&A succeeded; five multi-turn rounds completed; fast pipeline 2.2–2.7 s pauses; incoming auto-answer listener started.
+
+## 思考模式 / Thinking Model
+
+老闆怎麼問、助理怎麼回答，兩邊思考模式怎麼跑，整理在 [THINKING-MODEL.md](THINKING-MODEL.md)：老闆提方向、Over 協議、封包問題、問其他模型、決定分享；助理查證、試做、量測、修正、拿證據回報。
+How the owner asks and how the assistant answers — the thinking model behind this build is in [THINKING-MODEL.md](THINKING-MODEL.md): owner sets direction, Over protocol, packet questions, asks other models, decides sharing; assistant verifies, prototypes, measures, fixes, and reports with evidence.
