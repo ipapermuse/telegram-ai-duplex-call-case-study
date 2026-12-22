@@ -1,4 +1,6 @@
-# 串流重疊雙向通話：實測與差異 / Streaming-Overlap Duplex Call: Measurements and Differences
+# Streaming-Overlap Duplex Call: Measurements, Failures, and Architecture
+
+<sub>串流重疊雙向通話：實測、失敗與架構</sub>
 
 **iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
 2026-12-23 · Muse 助理實測記錄 / Muse assistant field measurements
@@ -8,6 +10,25 @@
 
 > 只公開做法與量測，不含帳號、電話、憑證。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
 > Method and measurements only. Automating a personal account may violate platform terms; dedicated account, low frequency, at your own risk.
+
+## TL;DR
+
+Free Telegram Web A duplex call via fake-microphone injection and TURN-over-TCP/TLS relay, bypassing a UDP block without a GPU. Live tests: first sound 0.45–3.68 s (0.45 / 0.60 / 0.69 s when prediction hit), meaningful replies 1.93–4.78 s, voiceprint-gated barge-in stop 0.77–0.84 s — with failures published, not hidden. Mainstream stacks pause ~0.5–0.8 s; we do not claim overall superiority. The difference is the constraint set: free, no GPU, blocked packets, a real phone call.
+
+<sub>中文小字：免費繞過 UDP 封鎖與無 GPU 限制的 Telegram 雙向通話實測與失敗數據公開。</sub>
+
+```text
+Owner phone (real Telegram call)
+        ^  |
+        |  v   TURN over TCP/TLS relay (UDP blocked)
+Telegram Web A + fake microphone / WebAudio injection
+        ^  |
+        |  v
+Always-on capture -> VAD -> voiceprint gate -> incremental ASR
+        -> speculative LLM reply -> first-clause TTS playback
+        -> barge-in: classify backchannel first, then stop playback
+```
+
 
 ## 我們跟別人差在哪 / How This Differs
 
@@ -106,6 +127,15 @@ Both sides send packets simultaneously: always-on recognition, speculative reply
    Meaningful replies slow: endpoint silence up to 1.71 s plus model wait; model latency is the ceiling.
 4. 回答品質差：重複、答非所問、辨識錯誤。不拿答非所問換速度，提早預備的空泛回答已退回品質門檻。
    Reply quality weak; empty fast replies were rolled back — speed does not excuse wrong answers.
+
+## Reproduce / verify / 怎麼驗證
+
+1. Confirm media really flows: ICE connected via relay candidates, outbound bytes growing, remote audio level non-zero — a ringing call is not a working call.
+2. Measure pause as *meaningful-reply* pause, not first filler sound; publish both, as done above.
+3. Test the failure cases on purpose: backchannel "mm" must not stop playback, ambient/non-owner voices must not trigger barge-in, chunk-end partials must not interrupt.
+4. Keep credentials, phone numbers, and login profiles out of every published file; the saved login equals the account itself.
+
+<sub>中文小字：先確認媒體真的流動、量正式回答停頓、故意測附和與環境音、憑證不入文件。</sub>
 
 ## 下一步 / Next
 
