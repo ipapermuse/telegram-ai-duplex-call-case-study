@@ -1,4 +1,6 @@
-# Telegram AI 雙向語音通話案例 / Telegram AI Duplex Voice Call Case Study
+# Telegram AI Duplex Voice Call Case Study
+
+<sub>Telegram AI 雙向語音通話案例</sub>
 
 **iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
 2026-12-23 · Muse 助理實測記錄 / Muse assistant field test
@@ -89,12 +91,12 @@ Early 2026-12-23: one-way Chinese call confirmed by ear; duplex Q&A succeeded; f
 How the owner asks and how the assistant answers — the thinking model behind this build is in [THINKING-MODEL.md](THINKING-MODEL.md): owner sets direction, Over protocol, packet questions, asks other models, decides sharing; assistant verifies, prototypes, measures, fixes, and reports with evidence.
 
 
+## Streaming-Overlap Duplex / 串流重疊雙向
+
+Streaming overlap, barge-in, voiceprint gate, turn-taking measurements and failures: [STREAMING-DUPLEX.md](STREAMING-DUPLEX.md).
+串流重疊、搶話停播、聲紋閘門、語意換手的實測與失敗：[STREAMING-DUPLEX.md](STREAMING-DUPLEX.md)。
+
 ## 模型溝通省封包、省 Token / Model Communication
 
 今天學到的模型溝通、封包效率、文言高密度、代碼表、三欄表格與串流雙向整理在 [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md)。
 Model communication, packet efficiency, Classical-Chinese density, code tables, three-column tables, and streaming duplex are documented in [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md).
-
-## 串流重疊雙向（2026-12-23 更新）/ Streaming-Overlap Duplex Update
-
-串流重疊版實測、與主流做法差異、失敗清單，獨立文件：[STREAMING-DUPLEX.md](STREAMING-DUPLEX.md)。第一聲停頓預判命中 0.45–0.69 秒，正式回答 1.93–4.78 秒未達 1 秒，附和誤停待修，全部公布。
-Streaming-overlap measurements, differences from mainstream stacks, and failures in a separate document: [STREAMING-DUPLEX.md](STREAMING-DUPLEX.md).
