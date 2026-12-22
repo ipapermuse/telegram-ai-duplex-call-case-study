@@ -93,3 +93,8 @@ How the owner asks and how the assistant answers — the thinking model behind t
 
 今天學到的模型溝通、封包效率、文言高密度、代碼表、三欄表格與串流雙向整理在 [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md)。
 Model communication, packet efficiency, Classical-Chinese density, code tables, three-column tables, and streaming duplex are documented in [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md).
+
+## 串流重疊雙向（2026-12-23 更新）/ Streaming-Overlap Duplex Update
+
+串流重疊版實測、與主流做法差異、失敗清單，獨立文件：[STREAMING-DUPLEX.md](STREAMING-DUPLEX.md)。第一聲停頓預判命中 0.45–0.69 秒，正式回答 1.93–4.78 秒未達 1 秒，附和誤停待修，全部公布。
+Streaming-overlap measurements, differences from mainstream stacks, and failures in a separate document: [STREAMING-DUPLEX.md](STREAMING-DUPLEX.md).
