@@ -1,0 +1,84 @@
+# Telegram AI 雙向語音通話案例 / Telegram AI Duplex Voice Call Case Study
+
+**iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
+2026-12-23 · Muse 助理實測記錄 / Muse assistant field test
+
+關鍵字 / Keywords: Telegram, AI voice call, duplex, WebRTC, TURN relay, fake microphone, WebAudio, speech recognition, text to speech, Taiwan, Taichung, iPaper
+
+> 本案例只公開做法與量測數據，不含帳號、電話、憑證或私人資料。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
+> This case study publishes method and measurements only — no accounts, phone numbers, credentials, or private data. Automating a personal account may violate platform terms; use a dedicated account, low frequency, at your own risk.
+
+## 結論 / Conclusion
+
+網路上有人做過類似的 AI Telegram 雙向通話，但做法不同：多數用 MTProto 程式庫（py-tgcalls / NTgCalls）加顯示卡合成；我們用 Telegram 網頁版加假麥克風與聲音注入，繞過電腦網路封鎖通話封包，在普通電腦上做到撥出、雙向對話與自動接聽。查無完全相同做法的公開成功案例，所以照我們實測寫成案例。
+
+Others have built AI Telegram duplex calls, but differently: most use MTProto libraries (py-tgcalls / NTgCalls) with GPU synthesis. We used Telegram Web with a fake microphone and WebAudio injection, relaying media around a network that blocks call packets, on an ordinary computer — outbound calls, two-way conversation, and auto-answer. No identical public success case was found, so this documents our own verified build.
+
+## 類似案例與差異 / Similar Cases and Differences
+
+1. **VoxLatch**（https://glama.ai/mcp/servers/robs12134/voxlatch）：副帳號當語音線，Kokoro 合成加 faster-whisper 辨識在 NVIDIA 顯示卡本機跑，Telegram 一對一加密通話。他們解決靜音串流與斷字：預先合成、接通先送 500 毫秒靜音、講話間持續送靜音封包保持通道。差異：他們用程式庫加顯示卡；我們用網頁版加普通電腦，學了他們的靜音保持。
+VoxLatch: secondary account, Kokoro + faster-whisper on a local NVIDIA GPU. Fixes include pre-synthesis, 500 ms silence on connect, and continuous silence frames. Difference: library + GPU vs. our Web client on a plain computer; we adopted their silence-keepalive.
+
+2. **claude-calls-telegram**（https://github.com/kazah4359-lgtm/claude-calls-telegram）：Telethon 加 py-tgcalls 撥私人通話，虛擬音訊裝置把聲音接進 AI 會話。差異：需要虛擬音訊裝置與程式庫；我們不需要裝音訊驅動。
+Telethon + py-tgcalls with virtual audio sinks. Difference: needs virtual audio devices; we need none.
+
+3. **telegram-call-mcp / VoxDock**：AI 撥 Telegram 電話講訊息或雙向橋接，多為單向播報或雲端即時模型。差異：我們本機辨識與合成、免費、不綁卡。
+AI places Telegram calls to speak a message or bridge duplex via cloud realtime models. Difference: ours is local, free, no card.
+
+4. **語音訊息型**（部落格多篇）：Kokoro 加 Whisper 做語音訊息一來一回，不是即時通話。差異：我們是真通話響鈴接聽。
+Voice-note pipelines are not live calls; ours rings and is answered live.
+
+## 我們的做法 / Our Approach
+
+1. 專屬 Telegram 帳號登入本機瀏覽器，登入保留，不用每次驗證。
+Dedicated Telegram account signed into a local browser profile; login persists.
+2. 假麥克風與聲音注入：合成聲音當麥克風送進通話，每次用全新音軌，避免靜音或音軌結束。
+Fake microphone / WebAudio injection: synthesized speech enters the call as microphone audio, fresh track each time.
+3. 通話封包繞道：電腦網路擋住通話封包，改走免費中繼通道（不綁卡）加本機橋接，連線建立成功。
+Media relay: the computer network blocks call packets, so media goes through a free relay (no card) plus a local bridge.
+4. 網頁版選 A 版不用 K 版：K 版麥克風被靜音只送靜音封包，A 版聲音正常送出。
+Use Web A, not Web K: K mutes the microphone; A sends real audio.
+5. 雙向：錄對方聲音、本地辨識轉文字、語言模型回答、合成播放；來電監聽自動接聽。
+Duplex: record remote audio, local speech recognition, LLM reply, synthesized playback; incoming-call listener auto-answers.
+6. 靜音保持：講話前後持續送微弱靜音，保持通道溫暖不斷字。
+Silence keepalive keeps the channel warm so words do not drop.
+
+## 延遲數據 / Latency Data
+
+- 初版停頓 34–40 秒：合成冷啟動 32–36 秒是主瓶頸。
+First version: 34–40 s pause; cold-start synthesis 32–36 s dominated.
+- 常駐合成加靜音保持：停頓 6–11 秒。
+Resident synthesis + silence keepalive: 6–11 s.
+- 快速管線（輕量中文合成每句 0.43–0.73 秒、辨識 0.74–1.01 秒、回答 0.87–1.46 秒、常用句預合成）：實測五輪停頓 2.51／2.20／2.23／2.50／2.69 秒。
+Fast pipeline (lightweight Chinese synthesis 0.43–0.73 s, recognition 0.74–1.01 s, reply 0.87–1.46 s, pre-synthesized common phrases): five measured turns at 2.51 / 2.20 / 2.23 / 2.50 / 2.69 s.
+- 優先封包標記無明顯加速，慢的主因是合成不是網路。
+Packet-priority marking did not help; synthesis, not network, was the bottleneck.
+- 下一步邊說邊辨識加分句播放，目標停頓 1–2 秒。
+Next: streaming recognition + sentence streaming, target 1–2 s.
+
+## 斷字根因 / Why Words Dropped
+
+中文聲音模型只會唸中文，英文名字與 Over 被直接刪掉，所以聽到「我是」後面靜音。修法：英文音譯成中文唸（繆斯、歐柏），或切中英雙語模型（實測英文有唸出，整句合成約 3 秒、首句約 1.2 秒）。電話裡自我介紹改叫「傑尼斯」。
+
+The Chinese voice model deletes English words, so "I am …" went silent after the Chinese part. Fix: transliterate English into Chinese sounds, or switch to a bilingual model (verified: English spoken, ~3 s full sentence, ~1.2 s first sentence). On calls the assistant introduces itself as 「傑尼斯」.
+
+## Over／歐柏協議 / Over Protocol
+
+火腿族無線電用法：講完說 Over，換對方講。老闆講 Over，助理唸接近的中文「歐柏」；聲波大小明確，可偵測講完立即接話。曾試「換你」，最後定版 Over／歐柏。
+
+Ham-radio style: say "Over" when finished. The owner says Over; the assistant says the near-sounding Chinese 「歐柏」. The waveform is distinct, enabling immediate turn-taking detection.
+
+## 安全與限制 / Safety and Limits
+
+- 只用專屬帳號低頻率緊急與測試用途；登入保留檔等同帳號本身，當密碼保管；憑證不寫入文件。
+Dedicated account only, low-frequency emergency/test use; the saved login equals the account itself — guard it like a password; no credentials in documents.
+- 免費中繼額度有限，緊急保底同時送中文語音訊息說明。
+Free relay quota is limited; fallback is a simultaneous Chinese voice message.
+- 網頁版改版可能讓自動化失效，需維護。
+Web client changes may break automation; maintenance required.
+
+## 驗證紀錄 / Verification
+
+2026-12-23 凌晨：單向中文通話對方親耳確認；雙向一問一答成功；多輪五輪完成；快速管線五輪停頓 2.2–2.7 秒；來電自動接聽監聽啟動。
+
+Early 2026-12-23: one-way Chinese call confirmed by ear; duplex Q&A succeeded; five multi-turn rounds completed; fast pipeline 2.2–2.7 s pauses; incoming auto-answer listener started.
