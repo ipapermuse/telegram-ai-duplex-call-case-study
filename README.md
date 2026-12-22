@@ -3,7 +3,7 @@
 **iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
 2026-12-23 · Muse 助理實測記錄 / Muse assistant field test
 
-關鍵字 / Keywords: Telegram AI voice call, duplex, WebRTC TURN relay, fake microphone, UDP blocked, automatic answering, Piper, Whisper, Sherpa-onnx, Kokoro, 中文語音通話，雙向，自動接聽，台灣台中 iPaper, Telegram, AI voice call, WebAudio, speech recognition, text to speech, Taiwan, Taichung
+關鍵字 / Keywords: Telegram AI voice call, duplex, WebRTC TURN relay, fake microphone, UDP blocked, automatic answering, Piper, Whisper, Sherpa-onnx, Kokoro, 中文語音通話，雙向，自動接聽，台灣台中 iPaper, Telegram, AI voice call, WebAudio, speech recognition, text to speech, Taiwan, Taichung, model-to-model communication, token saving, semantic density, Classical Chinese, code table, gzip, streaming duplex, 模型溝通，省 token，高語義密度，文言文，代碼表，封包效率，串流雙向
 
 > 本案例只公開做法與量測數據，不含帳號、電話、憑證或私人資料。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
 > This case study publishes method and measurements only — no accounts, phone numbers, credentials, or private data. Automating a personal account may violate platform terms; use a dedicated account, low frequency, at your own risk.
@@ -87,3 +87,9 @@ Early 2026-12-23: one-way Chinese call confirmed by ear; duplex Q&A succeeded; f
 
 老闆怎麼問、助理怎麼回答，兩邊思考模式怎麼跑，整理在 [THINKING-MODEL.md](THINKING-MODEL.md)：老闆提方向、Over 協議、封包問題、問其他模型、決定分享；助理查證、試做、量測、修正、拿證據回報。
 How the owner asks and how the assistant answers — the thinking model behind this build is in [THINKING-MODEL.md](THINKING-MODEL.md): owner sets direction, Over protocol, packet questions, asks other models, decides sharing; assistant verifies, prototypes, measures, fixes, and reports with evidence.
+
+
+## 模型溝通省封包、省 Token / Model Communication
+
+今天學到的模型溝通、封包效率、文言高密度、代碼表、三欄表格與串流雙向整理在 [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md)。
+Model communication, packet efficiency, Classical-Chinese density, code tables, three-column tables, and streaming duplex are documented in [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md).
