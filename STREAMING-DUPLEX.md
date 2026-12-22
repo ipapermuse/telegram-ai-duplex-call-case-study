@@ -24,6 +24,58 @@ Mainstream stacks (Pipecat / LiveKit) already reach ~0.5–0.8 s pauses; we do n
 3. **失敗也公布。** 附和「嗯」實通誤停、環境音句尾誤觸發、正式回答停頓未達 1 秒，全部寫在下面，不挑好的講。
    **Failures published too** — backchannel false-stop, ambient false-trigger, meaningful-reply pause not yet under 1 s.
 
+## Original vs. Referenced: Detailed Breakdown / 原創與參考詳細拆解
+
+English first, Chinese second. We do not claim to have invented WebRTC, TURN, fake microphones, VAD, ASR, TTS, or turn-taking research. The original part is the problem framing, the combination under hard constraints, the live measurements, and the failure fixes.
+
+英文為主、中文為輔。我們不宣稱發明 WebRTC、中繼、假麥克風、人聲偵測、辨識、合成或輪替研究。原創在問題定義、硬限制下的組合、實通量測與失敗修法。
+
+### Ideas from the shop owner / BOSS 的想法
+
+1. **Use a real phone call as the emergency channel.** The assistant must directly call the owner, not rely on a third-party notification bot. Telegram was chosen because it works outside the shop.
+   直接打真電話當緊急通道，不靠第三方通知；選 Telegram 是因為店外也能用。
+2. **Ham-radio Over protocol.** The owner proposed saying "Over" to hand the turn over, later refined so the owner says Over and the assistant says a Chinese sound-alike. Once true duplex worked, Over became only a fallback.
+   火腿族 Over 換手協議；雙向通了以後只作備援。
+3. **Voiceprint and sound-shape separation.** The owner pointed out that human voice has amplitude, pitch and rhythm patterns, and that the assistant should remember his voice so ambient sound does not trigger interruptions.
+   用聲紋與聲音形狀分本人、環境音，避免誤打斷。
+4. **Ask other models and the web, then measure.** Conflicting advice is settled by live-call data, not by opinion.
+   問其他模型與網路，衝突用實通數據解決。
+
+### What we built and measured / 我們組裝並實測的
+
+1. **Fake-microphone injection into Telegram Web A plus TURN over TCP/TLS relay-only**, bypassing blocked UDP on a free, no-GPU machine, calling a real phone from our own account. Each component existed; this exact combination for a real Telegram call was not found in public cases.
+   假麥克風注入加中繼繞封包打真電話；零件都有，這個組合查無完全相同公開案例。
+2. **Chinese TTS root-cause fix:** the synthesizer silently deleted English words, so names were transliterated into Chinese sounds and the assistant introduces itself with the shop cat's name. Packet loss was not the cause.
+   中文合成刪英文是斷字根因，改中文音譯與店貓名字。
+3. **Voiceprint-gated barge-in:** playback stops only when the interrupting voice matches the owner (threshold 0.25; owner cosine 0.565–0.864, synthesized echo 0.047–0.08). Live barge-in stop took 0.77–0.84 s.
+   聲紋認本人人才停播，實通停播 0.77–0.84 秒。
+4. **Turn-taking implementation:** semantic completeness, backchannel vs. interruption classification, dynamic endpointing 0.30/0.60/1.20 s, three consecutive confirmations, speculative reply preparation; 22 local tests pass.
+   語意換手、附和搶話分類、動態靜音、連續確認、邊聽邊預備；本機 22 項測試全過。
+5. **Streaming-overlap pipeline under constraints:** incremental recognition while speaking, first-clause playback, filler overlap, cancellation of unplayed speech. Live first sound reached 0.45–0.69 s when prediction hit; meaningful replies were still 1.93–4.78 s, published as a failure to fix, not hidden.
+   串流重疊管線；預判命中第一聲 0.45–0.69 秒，正式回答仍慢，失敗公布。
+6. **Honest comparison:** mainstream stacks pause about 0.5–0.8 s and stop barge-in in 0.1–0.3 s. We are slower. Our difference is free, no GPU, blocked packets, real phone, and published failures.
+   誠實對照主流速度；我們較慢，差異在免費、無顯示卡、封包被擋、真電話、失敗公布。
+
+### Referenced from others / 參考別人的零件
+
+| Part / 零件 | Source / 來源 | How used / 用法 |
+|---|---|---|
+| Streaming pipeline, barge-in cancellation | Pipecat, LiveKit Agents | Architecture reference, not adopted as transport |
+| Voice activity detection | Silero VAD | Human-voice gate before voiceprint |
+| Turn detection | Smart Turn, semantic VAD research | Endpointing direction |
+| Speech recognition | Whisper, sherpa-onnx | Incremental and final transcription |
+| Speech synthesis | Piper, Kokoro, Sherpa-onnx | Chinese first, mixed-language fallback |
+| Turn-taking theory | Sacks/Schegloff/Jefferson, Levinson, VAP, Moshi | Four-generation model; GPU full-duplex not adopted |
+| Silence keepalive, pre-synthesis | VoxLatch | Packet-flow stability ideas |
+| Barge-in state machine | ai_agent_chat | Interruption handling reference |
+| Native duplex model | Gemini Live | Parallel free local test; Telegram bridge unverified |
+
+### One-line difference / 一句話差異
+
+Others built the parts and the fast mainstream stacks. We combined existing parts to make a free, no-GPU assistant place a real Telegram phone call through blocked packets, recognize its owner's voice before stopping, and publish every measured failure.
+
+別人做了零件與快速主流架構；我們把零件組起來，在免費、無顯示卡、封包被擋下打真電話，認本人聲紋才停播，並公布每次量測失敗。
+
 ## 延遲演進（實通量測）/ Latency evolution (live calls)
 
 | 版本 / Version | 停頓 / Pause | 說明 / Notes |
