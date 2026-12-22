@@ -6,30 +6,42 @@
 2026-12-23 · Muse 助理實測記錄 / Muse assistant field measurements
 主案例 / Main case: [README.md](README.md)
 
-關鍵字 / Keywords: streaming duplex voice call, barge-in, turn-taking, semantic endpointing, speculative generation, voiceprint gate, backchannel, Telegram Web fake microphone, TURN relay, UDP blocked, 串流重疊, 雙向通話, 搶話停播, 附和, 聲紋, 語意換手, 台灣台中 iPaper
-
-> 只公開做法與量測，不含帳號、電話、憑證。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
-> Method and measurements only. Automating a personal account may violate platform terms; dedicated account, low frequency, at your own risk.
-
 ## TL;DR
 
 Free Telegram Web A duplex call via fake-microphone injection and TURN-over-TCP/TLS relay, bypassing a UDP block without a GPU. Live tests: first sound 0.45–3.68 s (0.45 / 0.60 / 0.69 s when prediction hit), meaningful replies 1.93–4.78 s, voiceprint-gated barge-in stop 0.77–0.84 s — with failures published, not hidden. Mainstream stacks pause ~0.5–0.8 s; we do not claim overall superiority. The difference is the constraint set: free, no GPU, blocked packets, a real phone call.
 
 <sub>中文小字：免費繞過 UDP 封鎖與無 GPU 限制的 Telegram 雙向通話實測與失敗數據公開。</sub>
 
-```text
-Owner phone (real Telegram call)
-        ^  |
-        |  v   TURN over TCP/TLS relay (UDP blocked)
-Telegram Web A + fake microphone / WebAudio injection
-        ^  |
-        |  v
-Always-on capture -> VAD -> voiceprint gate -> incremental ASR
-        -> speculative LLM reply -> first-clause TTS playback
-        -> barge-in: classify backchannel first, then stop playback
+
+### At a glance / 一眼看懂
+
+```mermaid
+flowchart TD
+    A["Owner phone — real Telegram call<br/>BOSS 手機真電話"] <--> B["TURN over TCP/TLS relay<br/>中繼繞 UDP 封鎖"]
+    B <--> C["Telegram Web A + fake microphone<br/>網頁版＋假麥克風注入"]
+    C --> D["Always-on capture → VAD → voiceprint gate<br/>常開錄音→人聲偵測→聲紋閘門"]
+    D --> E["Incremental ASR → speculative LLM reply<br/>邊聽邊辨識→預判回答"]
+    E --> F["First-clause TTS playback<br/>分句先播第一句"]
+    F --> G["Barge-in: classify backchannel, then stop<br/>搶話先分附和，再停播"]
 ```
 
+| Live measurement / 實通量測 | Result / 結果 |
+|---|---:|
+| First sound, prediction hit / 第一聲（預判命中） | **0.45 / 0.60 / 0.69 s** |
+| First sound, full range / 第一聲全距 | **0.45–3.68 s** |
+| Meaningful reply / 正式回答 | **1.93–4.78 s** |
+| Voiceprint-gated barge-in stop / 聲紋搶話停播 | **0.77–0.84 s** |
+| Mainstream pause reference / 主流停頓對照 | **~0.5–0.8 s** |
+
+<sub>Failures stay published below: backchannel false-stop, ambient false-trigger, meaningful reply not yet under 1 s. / 失敗照樣公布：附和誤停、環境音誤觸發、正式回答未達 1 秒。</sub>
+
 **Documents:** [Main case README](README.md) · [Model Communication](MODEL-COMMUNICATION.md) · [Thinking Model](THINKING-MODEL.md)
+
+<sub>關鍵字 / Keywords: streaming duplex voice call, barge-in, turn-taking, semantic endpointing, speculative generation, voiceprint gate, backchannel, Telegram Web fake microphone, TURN relay, UDP blocked, 串流重疊, 雙向通話, 搶話停播, 附和, 聲紋, 語意換手, 台灣台中 iPaper</sub>
+
+> 只公開做法與量測，不含帳號、電話、憑證。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
+> Method and measurements only. Automating a personal account may violate platform terms; dedicated account, low frequency, at your own risk.
+
 
 ## How This Differs / 我們跟別人差在哪
 
