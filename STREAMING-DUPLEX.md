@@ -29,8 +29,9 @@ Always-on capture -> VAD -> voiceprint gate -> incremental ASR
         -> barge-in: classify backchannel first, then stop playback
 ```
 
+**Documents:** [Main case README](README.md) · [Model Communication](MODEL-COMMUNICATION.md) · [Thinking Model](THINKING-MODEL.md)
 
-## 我們跟別人差在哪 / How This Differs
+## How This Differs / 我們跟別人差在哪
 
 主流做法（Pipecat／LiveKit 等）已經做到停頓約 0.5–0.8 秒，我們沒有宣稱全面優於主流。差異在限制條件與誠實數據：
 
@@ -97,7 +98,7 @@ Others built the parts and the fast mainstream stacks. We combined existing part
 
 別人做了零件與快速主流架構；我們把零件組起來，在免費、無顯示卡、封包被擋下打真電話，認本人聲紋才停播，並公布每次量測失敗。
 
-## 延遲演進（實通量測）/ Latency evolution (live calls)
+## Latency evolution (live calls) / 延遲演進（實通量測）
 
 | 版本 / Version | 停頓 / Pause | 說明 / Notes |
 |---|---|---|
@@ -112,12 +113,12 @@ Others built the parts and the fast mainstream stacks. We combined existing part
 主流對照：串流辨識＋串流回答＋分句合成＋打斷取消，首音目標小於 500 毫秒、自然對話小於 800 毫秒；打斷停播約 0.1–0.3 秒。我們搶話停播 0.77–0.84 秒，正式回答仍慢。
 Mainstream reference: first audio <500 ms, natural pause <800 ms, barge-in stop 0.1–0.3 s. Our barge-in stop is 0.77–0.84 s; meaningful replies are still slow.
 
-## 串流重疊是什麼意思 / What streaming overlap means
+## What streaming overlap means / 串流重疊是什麼意思
 
 兩邊封包同時互傳：常開錄音邊辨識、意思還沒講完就預判準備回答、回答分句先播第一句、對方搶話立即停播取消未播部分。不是火腿族 Over 一進一出；Over 只作備援，雙向時不需要。優勢在助理這邊即時預判，人自然講自然停，助理配合節奏接話。
 Both sides send packets simultaneously: always-on recognition, speculative reply preparation before the sentence ends, first-clause playback, immediate barge-in cancellation. Not ham-radio Over turn-taking; Over is only a fallback. The advantage is machine-side prediction while the human speaks naturally.
 
-## 失敗清單（2026-12-23 實通）/ Failures (live, 2026-12-23)
+## Failures (live, 2026-12-23) / 失敗清單
 
 1. 附和「嗯」觸發誤停：聲紋認出本人就停播，附和分類沒先擋下。修法：附和分類優先於聲紋。
    Backchannel "mm" false-stop: voiceprint matched before backchannel classification. Fix: classify first.
@@ -137,7 +138,7 @@ Both sides send packets simultaneously: always-on recognition, speculative reply
 
 <sub>中文小字：先確認媒體真的流動、量正式回答停頓、故意測附和與環境音、憑證不入文件。</sub>
 
-## 下一步 / Next
+## Next / 下一步
 
 修換手靜音、附和分類優先、句尾不觸發、回答品質；專測附和不誤停與環境音不誤觸發；目標正式回答停頓穩定 1 秒內，再談主流水準 0.5–0.8 秒。Gemini Live 免費本機試接已通（文字與真音訊輸入都有語音回覆），插話打斷與接 Telegram 未驗證，屬平行實驗不宣稱取代。
 Fix endpointing, backchannel-first classification, chunk-end trigger, reply quality; dedicated backchannel/ambient tests; target stable sub-1 s meaningful pause. Gemini Live free local test passed for text and real-audio input; barge-in and Telegram bridging unverified — a parallel experiment, not a replacement claim.

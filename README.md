@@ -10,13 +10,21 @@
 > 本案例只公開做法與量測數據，不含帳號、電話、憑證或私人資料。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
 > This case study publishes method and measurements only — no accounts, phone numbers, credentials, or private data. Automating a personal account may violate platform terms; use a dedicated account, low frequency, at your own risk.
 
-## 結論 / Conclusion
+## TL;DR
 
-網路上有人做過類似的 AI Telegram 雙向通話，但做法不同：多數用 MTProto 程式庫（py-tgcalls / NTgCalls）加顯示卡合成；我們用 Telegram 網頁版加假麥克風與聲音注入，繞過電腦網路封鎖通話封包，在普通電腦上做到撥出、雙向對話與自動接聽。查無完全相同做法的公開成功案例，所以照我們實測寫成案例。
+**A free AI assistant places and answers real Telegram voice calls from an ordinary computer** — Telegram Web A, fake-microphone/WebAudio injection, and a TURN-over-TCP/TLS relay around a network that blocks call packets. No GPU, no paid number, no SIP trunk. Measured pauses improved from 34–40 s to 2.20–2.69 s; streaming-overlap duplex, barge-in, voiceprint gating, and published failures are in [STREAMING-DUPLEX.md](STREAMING-DUPLEX.md).
+
+<sub>中文小字：免費、無顯示卡、封包被擋仍能打真 Telegram 電話；停頓由 34–40 秒降到 2.20–2.69 秒，失敗數據公開。</sub>
+
+**Documents:** [Streaming-Overlap Duplex](STREAMING-DUPLEX.md) · [Model Communication](MODEL-COMMUNICATION.md) · [Thinking Model](THINKING-MODEL.md)
+
+## Conclusion / 結論
 
 Others have built AI Telegram duplex calls, but differently: most use MTProto libraries (py-tgcalls / NTgCalls) with GPU synthesis. We used Telegram Web with a fake microphone and WebAudio injection, relaying media around a network that blocks call packets, on an ordinary computer — outbound calls, two-way conversation, and auto-answer. No identical public success case was found, so this documents our own verified build.
 
-## 類似案例與差異 / Similar Cases and Differences
+<sub>網路上有人做過類似的 AI Telegram 雙向通話，但做法不同：多數用 MTProto 程式庫（py-tgcalls / NTgCalls）加顯示卡合成；我們用 Telegram 網頁版加假麥克風與聲音注入，繞過電腦網路封鎖通話封包，在普通電腦上做到撥出、雙向對話與自動接聽。查無完全相同做法的公開成功案例，所以照我們實測寫成案例。</sub>
+
+## Similar Cases and Differences / 類似案例與差異
 
 1. **VoxLatch**（https://glama.ai/mcp/servers/robs12134/voxlatch）：副帳號當語音線，Kokoro 合成加 faster-whisper 辨識在 NVIDIA 顯示卡本機跑，Telegram 一對一加密通話。他們解決靜音串流與斷字：預先合成、接通先送 500 毫秒靜音、講話間持續送靜音封包保持通道。差異：他們用程式庫加顯示卡；我們用網頁版加普通電腦，學了他們的靜音保持。
 VoxLatch: secondary account, Kokoro + faster-whisper on a local NVIDIA GPU. Fixes include pre-synthesis, 500 ms silence on connect, and continuous silence frames. Difference: library + GPU vs. our Web client on a plain computer; we adopted their silence-keepalive.
@@ -30,7 +38,7 @@ AI places Telegram calls to speak a message or bridge duplex via cloud realtime 
 4. **語音訊息型**（部落格多篇）：Kokoro 加 Whisper 做語音訊息一來一回，不是即時通話。差異：我們是真通話響鈴接聽。
 Voice-note pipelines are not live calls; ours rings and is answered live.
 
-## 我們的做法 / Our Approach
+## Our Approach / 我們的做法
 
 1. 專屬 Telegram 帳號登入本機瀏覽器，登入保留，不用每次驗證。
 Dedicated Telegram account signed into a local browser profile; login persists.
@@ -45,7 +53,7 @@ Duplex: record remote audio, local speech recognition, LLM reply, synthesized pl
 6. 靜音保持：講話前後持續送微弱靜音，保持通道溫暖不斷字。
 Silence keepalive keeps the channel warm so words do not drop.
 
-## 延遲數據 / Latency Data
+## Latency Data / 延遲數據
 
 - 初版停頓 34–40 秒：合成冷啟動 32–36 秒是主瓶頸。
 First version: 34–40 s pause; cold-start synthesis 32–36 s dominated.
@@ -58,19 +66,19 @@ Packet-priority marking did not help; synthesis, not network, was the bottleneck
 - 下一步邊說邊辨識加分句播放，目標停頓 1–2 秒。
 Next: streaming recognition + sentence streaming, target 1–2 s.
 
-## 斷字根因 / Why Words Dropped
+## Why Words Dropped / 斷字根因
 
 中文聲音模型只會唸中文，英文名字與 Over 被直接刪掉，所以聽到「我是」後面靜音。修法：英文音譯成中文唸（繆斯、歐柏），或切中英雙語模型（實測英文有唸出，整句合成約 3 秒、首句約 1.2 秒）。電話裡自我介紹改叫「傑尼斯」。
 
 The Chinese voice model deletes English words, so "I am …" went silent after the Chinese part. Fix: transliterate English into Chinese sounds, or switch to a bilingual model (verified: English spoken, ~3 s full sentence, ~1.2 s first sentence). On calls the assistant introduces itself as 「傑尼斯」.
 
-## Over／歐柏協議 / Over Protocol
+## Over Protocol / Over／歐柏協議
 
 火腿族無線電用法：講完說 Over，換對方講。老闆講 Over，助理唸接近的中文「歐柏」；聲波大小明確，可偵測講完立即接話。曾試「換你」，最後定版 Over／歐柏。
 
 Ham-radio style: say "Over" when finished. The owner says Over; the assistant says the near-sounding Chinese 「歐柏」. The waveform is distinct, enabling immediate turn-taking detection.
 
-## 安全與限制 / Safety and Limits
+## Safety and Limits / 安全與限制
 
 - 只用專屬帳號低頻率緊急與測試用途；登入保留檔等同帳號本身，當密碼保管；憑證不寫入文件。
 Dedicated account only, low-frequency emergency/test use; the saved login equals the account itself — guard it like a password; no credentials in documents.
@@ -79,13 +87,13 @@ Free relay quota is limited; fallback is a simultaneous Chinese voice message.
 - 網頁版改版可能讓自動化失效，需維護。
 Web client changes may break automation; maintenance required.
 
-## 驗證紀錄 / Verification
+## Verification / 驗證紀錄
 
 2026-12-23 凌晨：單向中文通話對方親耳確認；雙向一問一答成功；多輪五輪完成；快速管線五輪停頓 2.2–2.7 秒；來電自動接聽監聽啟動。
 
 Early 2026-12-23: one-way Chinese call confirmed by ear; duplex Q&A succeeded; five multi-turn rounds completed; fast pipeline 2.2–2.7 s pauses; incoming auto-answer listener started.
 
-## 思考模式 / Thinking Model
+## Thinking Model / 思考模式
 
 老闆怎麼問、助理怎麼回答，兩邊思考模式怎麼跑，整理在 [THINKING-MODEL.md](THINKING-MODEL.md)：老闆提方向、Over 協議、封包問題、問其他模型、決定分享；助理查證、試做、量測、修正、拿證據回報。
 How the owner asks and how the assistant answers — the thinking model behind this build is in [THINKING-MODEL.md](THINKING-MODEL.md): owner sets direction, Over protocol, packet questions, asks other models, decides sharing; assistant verifies, prototypes, measures, fixes, and reports with evidence.
@@ -96,7 +104,7 @@ How the owner asks and how the assistant answers — the thinking model behind t
 Streaming overlap, barge-in, voiceprint gate, turn-taking measurements and failures: [STREAMING-DUPLEX.md](STREAMING-DUPLEX.md).
 串流重疊、搶話停播、聲紋閘門、語意換手的實測與失敗：[STREAMING-DUPLEX.md](STREAMING-DUPLEX.md)。
 
-## 模型溝通省封包、省 Token / Model Communication
+## Model Communication / 模型溝通省封包、省 Token
 
 今天學到的模型溝通、封包效率、文言高密度、代碼表、三欄表格與串流雙向整理在 [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md)。
 Model communication, packet efficiency, Classical-Chinese density, code tables, three-column tables, and streaming duplex are documented in [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md).
