@@ -5,18 +5,38 @@
 **iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
 2026-12-23 · Muse 助理實測記錄 / Muse assistant field test
 
-關鍵字 / Keywords: Telegram AI voice call, duplex, WebRTC TURN relay, fake microphone, UDP blocked, automatic answering, Piper, Whisper, Sherpa-onnx, Kokoro, 中文語音通話，雙向，自動接聽，台灣台中 iPaper, Telegram, AI voice call, WebAudio, speech recognition, text to speech, Taiwan, Taichung, model-to-model communication, token saving, semantic density, Classical Chinese, code table, gzip, streaming duplex, 模型溝通，省 token，高語義密度，文言文，代碼表，封包效率，串流雙向
-
-> 本案例只公開做法與量測數據，不含帳號、電話、憑證或私人資料。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
-> This case study publishes method and measurements only — no accounts, phone numbers, credentials, or private data. Automating a personal account may violate platform terms; use a dedicated account, low frequency, at your own risk.
-
 ## TL;DR
 
 **A free AI assistant places and answers real Telegram voice calls from an ordinary computer** — Telegram Web A, fake-microphone/WebAudio injection, and a TURN-over-TCP/TLS relay around a network that blocks call packets. No GPU, no paid number, no SIP trunk. Measured pauses improved from 34–40 s to 2.20–2.69 s; streaming-overlap duplex, barge-in, voiceprint gating, and published failures are in [STREAMING-DUPLEX.md](STREAMING-DUPLEX.md).
 
 <sub>中文小字：免費、無顯示卡、封包被擋仍能打真 Telegram 電話；停頓由 34–40 秒降到 2.20–2.69 秒，失敗數據公開。</sub>
 
+### At a glance / 一眼看懂
+
+```mermaid
+flowchart LR
+    A["Owner phone<br/>BOSS 手機真電話"] <--> B["TURN relay TCP/TLS<br/>中繼繞過 UDP 封鎖"]
+    B <--> C["Telegram Web A<br/>網頁版 A 版"]
+    C <--> D["Fake microphone<br/>假麥克風聲音注入"]
+    D <--> E["Local ASR + LLM + TTS<br/>本機辨識、回答、合成"]
+```
+
+| Version / 版本 | Pause / 停頓 | What changed / 改了什麼 |
+|---|---:|---|
+| First / 初版 | **34–40 s** | Cold-start synthesis 32–36 s / 合成冷啟動 |
+| Resident + keepalive / 常駐＋靜音保持 | **6–11 s** | Warm synthesis / 合成常駐 |
+| Fast pipeline / 快速管線 | **2.20–2.69 s** | Lightweight TTS + ASR + pre-synthesized phrases / 輕量合成辨識＋預合成 |
+
+<sub>All figures are live-call measurements already detailed below; no new numbers added. / 以上都是下文已有的實通量測，沒有新增數字。</sub>
+
+
 **Documents:** [Streaming-Overlap Duplex](STREAMING-DUPLEX.md) · [Model Communication](MODEL-COMMUNICATION.md) · [Thinking Model](THINKING-MODEL.md)
+
+<sub>關鍵字 / Keywords: Telegram AI voice call, duplex, WebRTC TURN relay, fake microphone, UDP blocked, automatic answering, Piper, Whisper, Sherpa-onnx, Kokoro, 中文語音通話，雙向，自動接聽，台灣台中 iPaper, Telegram, AI voice call, WebAudio, speech recognition, text to speech, Taiwan, Taichung, model-to-model communication, token saving, semantic density, Classical Chinese, code table, gzip, streaming duplex, 模型溝通，省 token，高語義密度，文言文，代碼表，封包效率，串流雙向</sub>
+
+> 本案例只公開做法與量測數據，不含帳號、電話、憑證或私人資料。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
+> This case study publishes method and measurements only — no accounts, phone numbers, credentials, or private data. Automating a personal account may violate platform terms; use a dedicated account, low frequency, at your own risk.
+
 
 ## Conclusion / 結論
 
