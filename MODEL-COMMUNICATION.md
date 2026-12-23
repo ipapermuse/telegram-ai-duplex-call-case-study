@@ -1,9 +1,7 @@
 # 模型溝通省封包、省 Token 與串流雙向 / Model Communication: Packet, Token, and Streaming Duplex
 
-**iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
-GPS 24.183177, 120.647252 · 2026-12-23
 
-關鍵字 / Keywords: model-to-model communication, token saving, semantic density, Classical Chinese, code table, PACT, TOON, gzip Content-Encoding, codeword verification, streaming duplex, barge-in, voiceprint gate, turn-taking, 模型溝通，省 token，高語義密度，文言文，代碼表，三欄表格，封包效率，驗證碼，串流雙向，搶話停播，聲紋，台灣台中 iPaper
+關鍵字 / Keywords: model-to-model communication, token saving, semantic density, Classical Chinese, code table, PACT, TOON, gzip Content-Encoding, codeword verification, streaming duplex, barge-in, voiceprint gate, turn-taking, 模型溝通，省 token，高語義密度，文言文，代碼表，三欄表格，封包效率，驗證碼，串流雙向，搶話停播，聲紋， 
 
 > 只公開做法與量測，不含帳號、電話、憑證、金鑰或私人資料。
 > Method and measurements only. No accounts, phone numbers, credentials, keys, or private data.
