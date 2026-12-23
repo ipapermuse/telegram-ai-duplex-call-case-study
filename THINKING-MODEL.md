@@ -1,9 +1,8 @@
 # 我們怎麼對話、怎麼做出來 / How We Talk, How It Got Built
 
-**iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
 2026-12-23 · Telegram 雙向語音通話案例的思考模式 / Thinking model behind the Telegram duplex voice call case study
 
-關鍵字 / Keywords: human AI collaboration, thinking model, owner direction, AI verification, Telegram AI voice call, duplex, Over protocol, packet latency, ask other models, GitHub sharing, 人機協作，思考模式，老闆提方向，AI 查證試做，雙向通話，封包延遲，問其他模型，台灣台中 iPaper
+關鍵字 / Keywords: human AI collaboration, thinking model, owner direction, AI verification, Telegram AI voice call, duplex, Over protocol, packet latency, ask other models, GitHub sharing, 人機協作，思考模式，老闆提方向，AI 查證試做，雙向通話，封包延遲，問其他模型， 
 
 > 本文件只公開對話思路與做法，不含帳號、電話、憑證或私人資料。
 > This document publishes dialogue approach and method only — no accounts, phone numbers, credentials, or private data.
@@ -21,32 +20,32 @@ The owner does not co-research or act as tester; human time is scarce, research 
 ### 老闆怎麼問 / How the Owner Asks
 
 1. 給目標，不給步驟：先把即時溝通通道搞定，要能直接打電話，不要靠第三方轉接。
-   Gives the goal, not the steps: get a real-time channel working, direct calling, no third-party relay.
+ Gives the goal, not the steps: get a real-time channel working, direct calling, no third-party relay.
 2. 指出親耳聽到的問題：講一半停住、回得慢、有些字沒聽到、問名字時只聽到「我是」後面訊號微弱。
-   Reports what was heard firsthand: speech stops mid-sentence, replies are slow, words go missing, asking the name yields only "I am" then weak signal.
+ Reports what was heard firsthand: speech stops mid-sentence, replies are slow, words go missing, asking the name yields only "I am" then weak signal.
 3. 追問原因，不接受表面答案：為什麼英文會被刪除？封包是不是被擋？別人有沒有這樣做過？
-   Asks why, rejects surface answers: why is English deleted, are packets blocked, has anyone done this before?
+ Asks why, rejects surface answers: why is English deleted, are packets blocked, has anyone done this before?
 4. 提出協議與做法想法：講完說 Over 換對方講；封包加優先標記看會不會更快；自己架通訊伺服器行不行；走大型雲端節點會不會比較快。
-   Proposes protocols and ideas: say Over to hand over the turn; try packet priority; consider a self-hosted communications server; consider a large cloud network for speed.
+ Proposes protocols and ideas: say Over to hand over the turn; try packet priority; consider a self-hosted communications server; consider a large cloud network for speed.
 5. 要求問其他模型一起討論：不要自己先下判斷，等其他模型回來再一起看；回答要原文轉貼。
-   Requires asking other models: do not pre-judge, wait for their replies, quote them verbatim.
+ Requires asking other models: do not pre-judge, wait for their replies, quote them verbatim.
 6. 決定發布與分享：整理出來可以發布給大家看；加關鍵字讓有興趣的人找到；禮貌傳連結給做類似專案的人。
-   Decides publishing and sharing: publish the write-up, add keywords so interested people find it, politely share the link with similar projects.
+ Decides publishing and sharing: publish the write-up, add keywords so interested people find it, politely share the link with similar projects.
 
 ### 助理怎麼回答 / How the Assistant Answers
 
 1. 先查證再回答：官方規格、GitHub、Reddit、類似專案先看過，區分查到的事實與推論。
-   Verify before answering: check official specs, GitHub, Reddit, and similar projects; separate facts from inference.
+ Verify before answering: check official specs, GitHub, Reddit, and similar projects; separate facts from inference.
 2. 先試做原型：假麥克風本機實測、語音訊息先通、單向通話先通、再雙向一問一答。
-   Prototype first: fake-microphone local test, voice message first, one-way call next, then duplex Q&A.
+ Prototype first: fake-microphone local test, voice message first, one-way call next, then duplex Q&A.
 3. 量測不猜測：逐秒看送出量與音量、量每輪停頓秒數、拆開辨識、回答、合成各段時間。
-   Measure, do not guess: per-second bytes and audio level, per-turn pause, split recognition, reply, and synthesis time.
+ Measure, do not guess: per-second bytes and audio level, per-turn pause, split recognition, reply, and synthesis time.
 4. 找到根因再修：斷字不是封包遺失，是中文聲音模型刪掉英文；慢不是網路，是合成冷啟動。
-   Find root cause before fixing: dropped words were not packet loss but the Chinese voice model deleting English; slowness was synthesis cold start, not network.
+ Find root cause before fixing: dropped words were not packet loss but the Chinese voice model deleting English; slowness was synthesis cold start, not network.
 5. 學別人有效做法：持續送靜音保持通道、整段預先合成、常用句快取、串流邊生成邊播放、中英文拆分。
-   Adopt what works elsewhere: silence keepalive, pre-synthesis, common-phrase cache, streaming playback, Chinese-English splitting.
+ Adopt what works elsewhere: silence keepalive, pre-synthesis, common-phrase cache, streaming playback, Chinese-English splitting.
 6. 拿證據回報：通話秒數、轉錄原文、停頓數據、發布連結；沒驗證就明說未驗證。
-   Report with evidence: call duration, transcripts, pause data, published links; say plainly what is unverified.
+ Report with evidence: call duration, transcripts, pause data, published links; say plainly what is unverified.
 
 ## 對話怎麼跑 / How the Dialogue Ran
 
