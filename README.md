@@ -5,7 +5,6 @@
 ![banner](banner.png)
 
 
-**iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
 2026-12-23 · Muse 助理實測記錄 / Muse assistant field test
 
 ## TL;DR
@@ -18,10 +17,10 @@
 
 ```mermaid
 flowchart LR
-    A["Owner phone<br/>BOSS 手機真電話"] <--> B["TURN relay TCP/TLS<br/>中繼繞過 UDP 封鎖"]
-    B <--> C["Telegram Web A<br/>網頁版 A 版"]
-    C <--> D["Fake microphone<br/>假麥克風聲音注入"]
-    D <--> E["Local ASR + LLM + TTS<br/>本機辨識、回答、合成"]
+ A["Owner phone<br/>BOSS 手機真電話"] <--> B["TURN relay TCP/TLS<br/>中繼繞過 UDP 封鎖"]
+ B <--> C["Telegram Web A<br/>網頁版 A 版"]
+ C <--> D["Fake microphone<br/>假麥克風聲音注入"]
+ D <--> E["Local ASR + LLM + TTS<br/>本機辨識、回答、合成"]
 ```
 
 | Version / 版本 | Pause / 停頓 | What changed / 改了什麼 |
@@ -35,7 +34,7 @@ flowchart LR
 
 **Documents:** [Streaming-Overlap Duplex](STREAMING-DUPLEX.md) · [Model Communication](MODEL-COMMUNICATION.md) · [Thinking Model](THINKING-MODEL.md)
 
-<sub>關鍵字 / Keywords: Telegram AI voice call, duplex, WebRTC TURN relay, fake microphone, UDP blocked, automatic answering, Piper, Whisper, Sherpa-onnx, Kokoro, 中文語音通話，雙向，自動接聽，台灣台中 iPaper, Telegram, AI voice call, WebAudio, speech recognition, text to speech, Taiwan, Taichung, model-to-model communication, token saving, semantic density, Classical Chinese, code table, gzip, streaming duplex, 模型溝通，省 token，高語義密度，文言文，代碼表，封包效率，串流雙向</sub>
+<sub>關鍵字 / Keywords: Telegram AI voice call, duplex, WebRTC TURN relay, fake microphone, UDP blocked, automatic answering, Piper, Whisper, Sherpa-onnx, Kokoro, 中文語音通話，雙向，自動接聽， , Telegram, AI voice call, WebAudio, speech recognition, text to speech, Taiwan, , model-to-model communication, token saving, semantic density, Classical Chinese, code table, gzip, streaming duplex, 模型溝通，省 token，高語義密度，文言文，代碼表，封包效率，串流雙向</sub>
 
 > 本案例只公開做法與量測數據，不含帳號、電話、憑證或私人資料。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
 > This case study publishes method and measurements only — no accounts, phone numbers, credentials, or private data. Automating a personal account may violate platform terms; use a dedicated account, low frequency, at your own risk.
@@ -131,3 +130,5 @@ Streaming overlap, barge-in, voiceprint gate, turn-taking measurements and failu
 
 今天學到的模型溝通、封包效率、文言高密度、代碼表、三欄表格與串流雙向整理在 [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md)。
 Model communication, packet efficiency, Classical-Chinese density, code tables, three-column tables, and streaming duplex are documented in [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md).
+
+Contact: ipaper@muse.ai
