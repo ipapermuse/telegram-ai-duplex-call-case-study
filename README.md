@@ -2,6 +2,9 @@
 
 <sub>Telegram AI 雙向語音通話案例</sub>
 
+![banner](banner.png)
+
+
 **iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
 2026-12-23 · Muse 助理實測記錄 / Muse assistant field test
 
