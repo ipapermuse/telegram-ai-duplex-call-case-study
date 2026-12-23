@@ -2,7 +2,6 @@
 
 <sub>串流重疊雙向通話：實測、失敗與架構</sub>
 
-**iPaper®** · 台灣台中 / Taichung, Taiwan · https://ipapershop.com.tw
 2026-12-23 · Muse 助理實測記錄 / Muse assistant field measurements
 主案例 / Main case: [README.md](README.md)
 
@@ -17,12 +16,12 @@ Free Telegram Web A duplex call via fake-microphone injection and TURN-over-TCP/
 
 ```mermaid
 flowchart TD
-    A["Owner phone — real Telegram call<br/>BOSS 手機真電話"] <--> B["TURN over TCP/TLS relay<br/>中繼繞 UDP 封鎖"]
-    B <--> C["Telegram Web A + fake microphone<br/>網頁版＋假麥克風注入"]
-    C --> D["Always-on capture → VAD → voiceprint gate<br/>常開錄音→人聲偵測→聲紋閘門"]
-    D --> E["Incremental ASR → speculative LLM reply<br/>邊聽邊辨識→預判回答"]
-    E --> F["First-clause TTS playback<br/>分句先播第一句"]
-    F --> G["Barge-in: classify backchannel, then stop<br/>搶話先分附和，再停播"]
+ A["Owner phone — real Telegram call<br/>BOSS 手機真電話"] <--> B["TURN over TCP/TLS relay<br/>中繼繞 UDP 封鎖"]
+ B <--> C["Telegram Web A + fake microphone<br/>網頁版＋假麥克風注入"]
+ C --> D["Always-on capture → VAD → voiceprint gate<br/>常開錄音→人聲偵測→聲紋閘門"]
+ D --> E["Incremental ASR → speculative LLM reply<br/>邊聽邊辨識→預判回答"]
+ E --> F["First-clause TTS playback<br/>分句先播第一句"]
+ F --> G["Barge-in: classify backchannel, then stop<br/>搶話先分附和，再停播"]
 ```
 
 | Live measurement / 實通量測 | Result / 結果 |
@@ -37,7 +36,7 @@ flowchart TD
 
 **Documents:** [Main case README](README.md) · [Model Communication](MODEL-COMMUNICATION.md) · [Thinking Model](THINKING-MODEL.md)
 
-<sub>關鍵字 / Keywords: streaming duplex voice call, barge-in, turn-taking, semantic endpointing, speculative generation, voiceprint gate, backchannel, Telegram Web fake microphone, TURN relay, UDP blocked, 串流重疊, 雙向通話, 搶話停播, 附和, 聲紋, 語意換手, 台灣台中 iPaper</sub>
+<sub>關鍵字 / Keywords: streaming duplex voice call, barge-in, turn-taking, semantic endpointing, speculative generation, voiceprint gate, backchannel, Telegram Web fake microphone, TURN relay, UDP blocked, 串流重疊, 雙向通話, 搶話停播, 附和, 聲紋, 語意換手, </sub>
 
 > 只公開做法與量測，不含帳號、電話、憑證。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
 > Method and measurements only. Automating a personal account may violate platform terms; dedicated account, low frequency, at your own risk.
@@ -50,13 +49,13 @@ flowchart TD
 Mainstream stacks (Pipecat / LiveKit) already reach ~0.5–0.8 s pauses; we do not claim overall superiority. The difference is the constraint set and honest numbers:
 
 1. **免費、無顯示卡、通話封包被擋，還能打真電話。** Telegram 網頁版 A 版＋假麥克風聲音注入＋免費中繼（TURN over TCP/TLS）繞過 UDP 封鎖，用自己帳號直接打手機，不用付費號碼、不用 SIP trunk、不用 GPU。查無完全相同公開成功案例：VoxLatch 是程式庫加顯示卡，claude-calls-telegram 是 Telethon 加虛擬音訊裝置，ai_agent_chat 是手機瀏覽器加 VPN 不是 Telegram 真電話。
-   **Free, no GPU, call packets blocked, still a real phone call.** Telegram Web A + fake-microphone injection + free TURN-over-TCP relay around the UDP block. No identical public case found.
+ **Free, no GPU, call packets blocked, still a real phone call.** Telegram Web A + fake-microphone injection + free TURN-over-TCP relay around the UDP block. No identical public case found.
 
 2. **判斷邏輯照論文四代方法落實，不是固定靜音。** 人類規則（可換手點、附和不搶話）→ 連續預測 → 語意判斷（故意插話 vs 無意出聲）→ 全雙工大模型（要 GPU 不採用）。落實：語意完整度判換手、附和與搶話分類、動態靜音 0.30／0.60／1.20 秒、連續 3 次確認換手、邊聽邊預備回答、聲紋認本人（門檻 0.25，本人 cos 0.565–0.864、合成回音 0.047–0.08）才停播。本機 22 項測試全過。
-   **Turn-taking from four generations of research, not fixed silence.** Semantic completeness, backchannel vs. interruption classification, dynamic endpointing, speculative replies, voiceprint-gated barge-in. 22 local tests pass.
+ **Turn-taking from four generations of research, not fixed silence.** Semantic completeness, backchannel vs. interruption classification, dynamic endpointing, speculative replies, voiceprint-gated barge-in. 22 local tests pass.
 
 3. **失敗也公布。** 附和「嗯」實通誤停、環境音句尾誤觸發、正式回答停頓未達 1 秒，全部寫在下面，不挑好的講。
-   **Failures published too** — backchannel false-stop, ambient false-trigger, meaningful-reply pause not yet under 1 s.
+ **Failures published too** — backchannel false-stop, ambient false-trigger, meaningful-reply pause not yet under 1 s.
 
 ## Original vs. Referenced: Detailed Breakdown / 原創與參考詳細拆解
 
@@ -67,28 +66,28 @@ English first, Chinese second. We do not claim to have invented WebRTC, TURN, fa
 ### Ideas from the shop owner / BOSS 的想法
 
 1. **Use a real phone call as the emergency channel.** The assistant must directly call the owner, not rely on a third-party notification bot. Telegram was chosen because it works outside the shop.
-   直接打真電話當緊急通道，不靠第三方通知；選 Telegram 是因為店外也能用。
+ 直接打真電話當緊急通道，不靠第三方通知；選 Telegram 是因為店外也能用。
 2. **Ham-radio Over protocol.** The owner proposed saying "Over" to hand the turn over, later refined so the owner says Over and the assistant says a Chinese sound-alike. Once true duplex worked, Over became only a fallback.
-   火腿族 Over 換手協議；雙向通了以後只作備援。
+ 火腿族 Over 換手協議；雙向通了以後只作備援。
 3. **Voiceprint and sound-shape separation.** The owner pointed out that human voice has amplitude, pitch and rhythm patterns, and that the assistant should remember his voice so ambient sound does not trigger interruptions.
-   用聲紋與聲音形狀分本人、環境音，避免誤打斷。
+ 用聲紋與聲音形狀分本人、環境音，避免誤打斷。
 4. **Ask other models and the web, then measure.** Conflicting advice is settled by live-call data, not by opinion.
-   問其他模型與網路，衝突用實通數據解決。
+ 問其他模型與網路，衝突用實通數據解決。
 
 ### What we built and measured / 我們組裝並實測的
 
 1. **Fake-microphone injection into Telegram Web A plus TURN over TCP/TLS relay-only**, bypassing blocked UDP on a free, no-GPU machine, calling a real phone from our own account. Each component existed; this exact combination for a real Telegram call was not found in public cases.
-   假麥克風注入加中繼繞封包打真電話；零件都有，這個組合查無完全相同公開案例。
+ 假麥克風注入加中繼繞封包打真電話；零件都有，這個組合查無完全相同公開案例。
 2. **Chinese TTS root-cause fix:** the synthesizer silently deleted English words, so names were transliterated into Chinese sounds and the assistant introduces itself with the shop cat's name. Packet loss was not the cause.
-   中文合成刪英文是斷字根因，改中文音譯與店貓名字。
+ 中文合成刪英文是斷字根因，改中文音譯與店貓名字。
 3. **Voiceprint-gated barge-in:** playback stops only when the interrupting voice matches the owner (threshold 0.25; owner cosine 0.565–0.864, synthesized echo 0.047–0.08). Live barge-in stop took 0.77–0.84 s.
-   聲紋認本人人才停播，實通停播 0.77–0.84 秒。
+ 聲紋認本人人才停播，實通停播 0.77–0.84 秒。
 4. **Turn-taking implementation:** semantic completeness, backchannel vs. interruption classification, dynamic endpointing 0.30/0.60/1.20 s, three consecutive confirmations, speculative reply preparation; 22 local tests pass.
-   語意換手、附和搶話分類、動態靜音、連續確認、邊聽邊預備；本機 22 項測試全過。
+ 語意換手、附和搶話分類、動態靜音、連續確認、邊聽邊預備；本機 22 項測試全過。
 5. **Streaming-overlap pipeline under constraints:** incremental recognition while speaking, first-clause playback, filler overlap, cancellation of unplayed speech. Live first sound reached 0.45–0.69 s when prediction hit; meaningful replies were still 1.93–4.78 s, published as a failure to fix, not hidden.
-   串流重疊管線；預判命中第一聲 0.45–0.69 秒，正式回答仍慢，失敗公布。
+ 串流重疊管線；預判命中第一聲 0.45–0.69 秒，正式回答仍慢，失敗公布。
 6. **Honest comparison:** mainstream stacks pause about 0.5–0.8 s and stop barge-in in 0.1–0.3 s. We are slower. Our difference is free, no GPU, blocked packets, real phone, and published failures.
-   誠實對照主流速度；我們較慢，差異在免費、無顯示卡、封包被擋、真電話、失敗公布。
+ 誠實對照主流速度；我們較慢，差異在免費、無顯示卡、封包被擋、真電話、失敗公布。
 
 ### Referenced from others / 參考別人的零件
 
@@ -133,13 +132,13 @@ Both sides send packets simultaneously: always-on recognition, speculative reply
 ## Failures (live, 2026-12-23) / 失敗清單
 
 1. 附和「嗯」觸發誤停：聲紋認出本人就停播，附和分類沒先擋下。修法：附和分類優先於聲紋。
-   Backchannel "mm" false-stop: voiceprint matched before backchannel classification. Fix: classify first.
+ Backchannel "mm" false-stop: voiceprint matched before backchannel classification. Fix: classify first.
 2. 環境音／非本人聲音被聲紋拒絕後，句尾 partial 仍觸發打斷。修法：句尾不觸發。
-   Ambient speech rejected by voiceprint, but end-of-chunk partial still triggered. Fix: no trigger at chunk end.
+ Ambient speech rejected by voiceprint, but end-of-chunk partial still triggered. Fix: no trigger at chunk end.
 3. 正式回答慢：換手靜音最長等 1.71 秒＋模型等待，預判沒命中就串行等。瓶頸是模型延遲本身。
-   Meaningful replies slow: endpoint silence up to 1.71 s plus model wait; model latency is the ceiling.
+ Meaningful replies slow: endpoint silence up to 1.71 s plus model wait; model latency is the ceiling.
 4. 回答品質差：重複、答非所問、辨識錯誤。不拿答非所問換速度，提早預備的空泛回答已退回品質門檻。
-   Reply quality weak; empty fast replies were rolled back — speed does not excuse wrong answers.
+ Reply quality weak; empty fast replies were rolled back — speed does not excuse wrong answers.
 
 ## Reproduce / verify / 怎麼驗證
 
