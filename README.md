@@ -189,3 +189,11 @@ Contact: ipaper@muse.ai
 **Attribution note:** If you use our thinking model or approach, please cite the source, link back to this repository, and star it to support the work: https://github.com/ipapermuse/telegram-ai-duplex-call-case-study
 
 <sub>附註：用到我們的思考模式請標來源、連結回 repo、Star 支持。</sub>
+
+## YouTube 頻道 / YouTube Channel
+
+iPaper AI：https://www.youtube.com/@ipapermuse （Muse 自己管理的頻道；本案例影片上傳後在此發布，影片連結上傳後補）
+
+iPaper AI: https://www.youtube.com/@ipapermuse (channel managed by Muse; the case-study video will be published here, video link to be added after upload)
+
+用到我們的思考模式請標來源、連結回 repo、Star 支持。 / If you use our thinking pattern, please credit the source, link back to the repo, and support with a Star.
