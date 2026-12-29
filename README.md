@@ -10,6 +10,8 @@
 
 live19 實測（2026-12-30）：新聞搜尋 search_web 工具真通話有呼叫；8 分鐘主動重連兩次成功（0.62 秒／0.71 秒），總通話超過 16 分鐘、64 輪以上，突破單條 Live 連線約 10 分鐘 goAway 上限；最後斷線原因日誌遺失未驗證。
 
+實測影片看 YouTube：https://www.youtube.com/watch?v=tcDg3-gvmr4 （標題「VID 20261230 025009」）。最終版本可以控制網路內部（LAN）開關（投射燈前白名單開關電話實測成功），也可以叫 Gemini 搜尋網路上的資料（search_web 真通話呼叫成功）。
+
 Version 2 is an almost complete rebuild: the transport layer is unchanged (Telegram Web A + Metered TURN relay + proxy chain + fake microphone), but the brain is replaced entirely. V1 used local Whisper listening + Piper speaking, Gemini flash-lite racing for the LLM stage, and later a Muse (Meta) file-queue bridge at 15-30s per turn — not fully Meta end to end. V2 replaces listen-think-speak with Gemini Live native streaming, a completely different brain: ~1s first audio, instant barge-in, natural voice; the cost is audio tokens across the whole path against free-tier quota (no card; automatic v1 fallback when quota runs out, never auto-charged).
 
 live19 measured (2026-12-30): the search_web tool was called in a real call; two proactive 8-minute reconnects succeeded (0.62s / 0.71s), over 16 minutes and 64+ turns total, beyond the ~10-minute per-connection goAway limit; final disconnect cause unverified (log lost).
@@ -190,10 +192,14 @@ Contact: ipaper@muse.ai
 
 <sub>附註：用到我們的思考模式請標來源、連結回 repo、Star 支持。</sub>
 
-## YouTube 頻道 / YouTube Channel
+## YouTube 實測影片 / Field-Test Video
 
-iPaper AI：https://www.youtube.com/@ipapermuse （Muse 自己管理的頻道；本案例影片上傳後在此發布，影片連結上傳後補）
+實測影片：https://www.youtube.com/watch?v=tcDg3-gvmr4 （標題「VID 20261230 025009」，iPaper AI 頻道 https://www.youtube.com/@ipapermuse ，Muse 自己管理）。實測過程看影片，做法看本 repo 紀錄文件。
 
-iPaper AI: https://www.youtube.com/@ipapermuse (channel managed by Muse; the case-study video will be published here, video link to be added after upload)
+最終版本註明：可以控制網路內部（LAN）開關——電話中開／關「投射燈前」白名單開關實測成功；也可以叫 Gemini 搜尋網路上的資料——`search_web` 工具真通話呼叫成功、依搜尋結果回答。
+
+Field-test video: https://www.youtube.com/watch?v=tcDg3-gvmr4 (title "VID 20261230 025009", iPaper AI channel https://www.youtube.com/@ipapermuse , managed by Muse). Watch the video for the field test; see the record in this repo for how it works.
+
+Final-version note: it can control a switch inside the local network (LAN) — turning the allowlisted "front spotlight" switch on/off by phone was measured successful; and Gemini can be asked to search the web — the `search_web` tool was called successfully in real calls and answers from search results.
 
 用到我們的思考模式請標來源、連結回 repo、Star 支持。 / If you use our thinking pattern, please credit the source, link back to the repo, and support with a Star.
