@@ -162,3 +162,9 @@ Streaming overlap, barge-in, voiceprint gate, turn-taking measurements and failu
 Model communication, packet efficiency, Classical-Chinese density, code tables, three-column tables, and streaming duplex are documented in [MODEL-COMMUNICATION.md](MODEL-COMMUNICATION.md).
 
 Contact: ipaper@muse.ai
+
+---
+
+**Attribution note:** If you use our thinking model or approach, please cite the source, link back to this repository, and star it to support the work: https://github.com/ipapermuse/telegram-ai-duplex-call-case-study
+
+<sub>附註：用到我們的思考模式請標來源、連結回 repo、Star 支持。</sub>
