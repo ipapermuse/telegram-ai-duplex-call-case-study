@@ -34,6 +34,36 @@ flowchart LR
 
 **Documents:** [Streaming-Overlap Duplex](STREAMING-DUPLEX.md) · [Model Communication](MODEL-COMMUNICATION.md) · [Thinking Model](THINKING-MODEL.md)
 
+## Why This Matters / 為什麼值得看
+
+- **No GPU, no paid phone number, no SIP trunk:** a real Telegram voice call from an ordinary computer.
+- **Works where UDP is blocked:** TURN relay over TCP/TLS plus a local bridge.
+- **Local and free pipeline:** local ASR, reply model, and TTS, with measured latency and published failures.
+- **Bilingual field notes:** English first, Traditional Chinese (Taiwan) notes throughout.
+
+<sub>中文：不用顯示卡、不用付費門號、不用 SIP；UDP 被擋仍能通話；本機免費管線，延遲與失敗都公開量測。</sub>
+
+## Latest Retest / 最新複測
+
+2026-12-30: the call was retested live and connected for a multi-turn duplex conversation. The first attempt failed because the local proxy helpers were not running after a machine restart; after restarting them, the call connected. Lesson: **every helper in the call path needs a watchdog with automatic restart, and a pre-call health check** — a working demo is not a reliable phone until it survives a restart.
+
+<sub>中文：2026-12-30 實通複測接通多輪雙向；第一次失敗是本機代理未自動重啟，教訓是通話路徑每個程式都要看門狗自動重啟加撥號前健康檢查。</sub>
+
+## Roadmap / 下一步
+
+1. Larger local ASR model for accuracy, measured against pause time.
+2. Stronger reply model for natural conversation, without a metered quota in the call path.
+3. More natural local TTS.
+4. Watchdog auto-restart for every helper, verified by killing and recovering each one.
+
+<sub>中文：辨識換大模型、回答更自然、合成更自然、看門狗自動重啟；每項都實測才算完成。</sub>
+
+## Discussion / 討論
+
+Questions, similar builds, and corrections are welcome in [Discussions](https://github.com/ipapermuse/telegram-ai-duplex-call-case-study/discussions) or [Issues](https://github.com/ipapermuse/telegram-ai-duplex-call-case-study/issues). If this saved you time, a star helps other builders find it.
+
+<sub>中文：歡迎到 Discussions 或 Issues 討論、貼類似做法、指正；有幫助請按星讓更多人找到。</sub>
+
 <sub>關鍵字 / Keywords: Telegram AI voice call, duplex, WebRTC TURN relay, fake microphone, UDP blocked, automatic answering, Piper, Whisper, Sherpa-onnx, Kokoro, 中文語音通話，雙向，自動接聽， , Telegram, AI voice call, WebAudio, speech recognition, text to speech, Taiwan, , model-to-model communication, token saving, semantic density, Classical Chinese, code table, gzip, streaming duplex, 模型溝通，省 token，高語義密度，文言文，代碼表，封包效率，串流雙向</sub>
 
 > 本案例只公開做法與量測數據，不含帳號、電話、憑證或私人資料。自動化個人帳號可能違反平台條款，只用專屬帳號、低頻率、自行評估風險。
