@@ -1,4 +1,25 @@
-# Telegram AI Duplex Voice Call Case Study
+# Telegram AI Duplex Voice Call Case Study — v2 Gemini Live
+
+> 對外附註：用到我們的思考模式請標來源、連結回 repo、Star 支持。 / If you use our thinking pattern, please credit the source, link back to this repo, and support with a Star.
+> 聯絡 / Contact: ipaper@muse.ai
+> 完整紀錄與可複製步驟 / Full record and reproduction runbook: [RECORD-v1-v2-20261230.md](RECORD-v1-v2-20261230.md)
+
+## 第二版發布說明 / Version 2 Release Notes (2026-12-30)
+
+第二版幾乎全部改版：通道層維持不變（Telegram Web A＋Metered TURN relay＋代理鏈＋假麥克風），大腦整段換掉。第一版是本機 Whisper 聽寫＋Piper 講話，中間 LLM 用過 Gemini flash-lite 競速，後期接回 Muse（Meta）本體檔案佇列橋接每輪 15–30 秒，不是從頭到尾完全 Meta。第二版聽、想、講整段換 Gemini Live 原生串流，是完全不同的大腦：首音約 1 秒、插話即停、聲音自然；代價是聽想講全段消耗音訊 token 與免費額度（無綁卡，額度用完自動 fallback 第一版，不會自動扣錢）。
+
+live19 實測（2026-12-30）：新聞搜尋 search_web 工具真通話有呼叫；8 分鐘主動重連兩次成功（0.62 秒／0.71 秒），總通話超過 16 分鐘、64 輪以上，突破單條 Live 連線約 10 分鐘 goAway 上限；最後斷線原因日誌遺失未驗證。
+
+Version 2 is an almost complete rebuild: the transport layer is unchanged (Telegram Web A + Metered TURN relay + proxy chain + fake microphone), but the brain is replaced entirely. V1 used local Whisper listening + Piper speaking, Gemini flash-lite racing for the LLM stage, and later a Muse (Meta) file-queue bridge at 15-30s per turn — not fully Meta end to end. V2 replaces listen-think-speak with Gemini Live native streaming, a completely different brain: ~1s first audio, instant barge-in, natural voice; the cost is audio tokens across the whole path against free-tier quota (no card; automatic v1 fallback when quota runs out, never auto-charged).
+
+live19 measured (2026-12-30): the search_web tool was called in a real call; two proactive 8-minute reconnects succeeded (0.62s / 0.71s), over 16 minutes and 64+ turns total, beyond the ~10-minute per-connection goAway limit; final disconnect cause unverified (log lost).
+
+照著重做：完整步驟（前置條件與帳號、通道順序、代理鏈、TURN、假麥克風、Gemini Live 連線與 system 注入、搜尋 tool、8 分鐘重連、響鈴喚醒、啟動指令、驗證、卡點、費用額度）見紀錄文件第 9.5 節。憑證只寫存放方式，不寫值。
+
+To reproduce: full steps (prerequisites/accounts, transport sequence, proxy chain, TURN, fake microphone, Gemini Live setup/system injection, search tool, 8-minute reconnect, ring wake-up, start command, verification, blockers, cost/quota) are in section 9.5 of the record. Credentials are described by storage method only, never values.
+
+---
+
 
 <sub>Telegram AI 雙向語音通話案例</sub>
 
